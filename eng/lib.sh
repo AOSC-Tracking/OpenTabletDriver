@@ -219,7 +219,6 @@ build() {
     --configuration "${CONFIG}"
     --runtime "${NET_RUNTIME}"
     --framework "${FRAMEWORK}"
-    --self-contained "${SELF_CONTAINED}"
     --output "${OUTPUT}"
     /p:PublishTrimmed=false
     /p:DebugType=embedded
@@ -232,6 +231,11 @@ build() {
   fi
   if [ "${SINGLE_FILE}" == "true" ]; then
     options+=( /p:PublishSingleFile=true )
+  fi
+  if [ "${SELF_CONTAINED}" == "true" ]; then
+    options+=( --self-contained "${SELF_CONTAINED}" )
+  else
+    options+=( --no-self-contained )
   fi
 
   if [ ${#extra_options[@]} -gt 0 ]; then
