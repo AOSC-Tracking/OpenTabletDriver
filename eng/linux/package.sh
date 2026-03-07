@@ -3,11 +3,7 @@
 set -eu
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-if is_musl_based_distro; then
-  NET_RUNTIME="linux-musl-x64"
-else
-  NET_RUNTIME="linux-x64"
-fi
+NET_RUNTIME=$(dotnet --info | perl -ne '/RID:\s+(.+)/ && print "$1"')
 
 PACKAGE_GEN=""
 PROJECTS=(
